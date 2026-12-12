@@ -1,0 +1,14 @@
+{
+  "name": "craftorio-demo-split-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The pages of the bill splitter.",
+  "scripts": {
+    "start": "node server.js",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

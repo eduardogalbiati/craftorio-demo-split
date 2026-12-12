@@ -1,0 +1,10 @@
+{
+  "name": "craftorio-demo-split-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The money math of the bill splitter.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

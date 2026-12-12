@@ -1,0 +1,29 @@
+// The pages of the bill splitter, rendered on the server as plain HTML.
+
+const money = (cents) => `R$ ${(cents / 100).toFixed(2).replace('.', ',')}`;
+
+const layout = (body) => `<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Racha a conta</title></head>
+<body>
+<h1>Racha a conta</h1>
+${body}
+</body>
+</html>`;
+
+export function homePage() {
+  return layout(`<form action="/split" method="get">
+  <label>Total <input name="total" data-testid="total"></label>
+  <label>Pessoas <input name="people" data-testid="people"></label>
+  <label>Gorjeta (%) <input name="tip" data-testid="tip" value="10"></label>
+  <button type="submit" data-testid="split">Dividir</button>
+</form>`);
+}
+
+export function resultPage({ total, people, tip }) {
+  const totalCents = Math.round(Number(total) * 100);
+  const withTip = totalCents + Math.round((totalCents * Number(tip || 0)) / 100);
+  const each = Math.round(withTip / Number(people));
+  return layout(`<p data-testid="each">Cada pessoa paga ${money(each)}</p>
+<p><a href="/">Voltar</a></p>`);
+}
