@@ -21,6 +21,12 @@ test('tipCents refuses a negative percentage (#7)', () => {
   assert.throws(() => tipCents(10000, -10), { name: 'RangeError', message: 'percent must be 0 or more' });
 });
 
+test('tipCents refuses a percentage above 100 and still accepts 100 (#20)', () => {
+  assert.throws(() => tipCents(1000, 250), { name: 'RangeError', message: 'percent must be 100 or less' });
+  assert.throws(() => tipCents(1000, 100.5), { name: 'RangeError', message: 'percent must be 100 or less' });
+  assert.equal(tipCents(1000, 100), 1000);
+});
+
 test('splitBill splits an even bill in equal shares', () => {
   assert.deepEqual(splitBill(10000, 4), { total: 10000, tip: 0, perPerson: [2500, 2500, 2500, 2500] });
 });
