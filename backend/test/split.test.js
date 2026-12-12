@@ -12,6 +12,11 @@ test('tipCents is a percentage of the total', () => {
   assert.equal(tipCents(999, 10), 100);
 });
 
+test('tipCents rounds half a cent up, never to even (#17)', () => {
+  assert.equal(tipCents(25, 10), 3);
+  assert.equal(tipCents(35, 10), 4);
+});
+
 test('tipCents refuses a negative percentage (#7)', () => {
   assert.throws(() => tipCents(10000, -10), { name: 'RangeError', message: 'percent must be 0 or more' });
 });
