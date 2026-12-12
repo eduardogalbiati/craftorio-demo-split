@@ -90,6 +90,34 @@ test('@issue-15 a tip with markup in the link is not injected into the home page
   expect(html).not.toContain('<script>');
 });
 
+test('@issue-15 a tip of 0 is kept in the "Voltar" link and prefills the field with 0', async ({ request }) => {
+  const result = await (await request.get('/split?total=100&people=4&tip=0')).text();
+  expect(result).toContain('href="/?tip=0"');
+  const home = await (await request.get('/?tip=0')).text();
+  expect(tipInput(home)).toContain('value="0"');
+});
+
+test('@issue-15 a decimal tip is kept in the "Voltar" link and prefills the field', async ({ request }) => {
+  const result = await (await request.get('/split?total=100&people=4&tip=12.5')).text();
+  expect(result).toContain('href="/?tip=12.5"');
+  const home = await (await request.get('/?tip=12.5')).text();
+  expect(tipInput(home)).toContain('value="12.5"');
+});
+
+for (const tip of ['abc', '-5', '%22%3E%3Cscript%3E']) {
+  test(`@issue-15 the home page with tip="${tip}" falls back to 10`, async ({ request }) => {
+    const html = await (await request.get(`/?tip=${tip}`)).text();
+    expect(tipInput(html)).toContain('value="10"');
+  });
+}
+
+for (const query of ['total=100&people=4', 'total=100&people=4&tip=abc', 'total=100&people=4&tip=-5']) {
+  test(`@issue-15 the "Voltar" link of /split?${query} goes to the plain home page`, async ({ request }) => {
+    const html = await (await request.get(`/split?${query}`)).text();
+    expect(html).toContain('<a href="/">Voltar</a>');
+  });
+}
+
 test('an unknown page answers 404', async ({ request }) => {
   const res = await request.get('/nope');
   expect(res.status()).toBe(404);
