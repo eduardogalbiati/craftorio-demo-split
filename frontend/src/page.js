@@ -11,11 +11,17 @@ ${body}
 </body>
 </html>`;
 
-export function homePage() {
+// The tip comes from the link and goes back into the HTML: only a plain number gets through.
+const validTip = (tip) => {
+  const value = String(tip ?? '').trim();
+  return /^\d+(\.\d+)?$/.test(value) ? value : null;
+};
+
+export function homePage({ tip } = {}) {
   return layout(`<form action="/split" method="get">
   <label>Total <input name="total" data-testid="total"></label>
   <label>Pessoas <input name="people" data-testid="people"></label>
-  <label>Gorjeta (%) <input name="tip" data-testid="tip" value="10"></label>
+  <label>Gorjeta (%) <input name="tip" data-testid="tip" value="${validTip(tip) ?? '10'}"></label>
   <button type="submit" data-testid="split">Dividir</button>
 </form>`);
 }
@@ -30,7 +36,8 @@ export function resultPage({ total, people, tip }) {
   const tipAmount = Math.round((totalCents * Number(tip || 0)) / 100);
   const withTip = totalCents + tipAmount;
   const each = Math.round(withTip / Number(people));
+  const backTip = validTip(tip);
   return layout(`<p data-testid="tip">Gorjeta: ${money(tipAmount)}</p>
 <p data-testid="each">Cada pessoa paga ${money(each)}</p>
-<p><a href="/">Voltar</a></p>`);
+<p><a href="${backTip ? `/?tip=${backTip}` : '/'}">Voltar</a></p>`);
 }
