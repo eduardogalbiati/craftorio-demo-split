@@ -20,6 +20,18 @@ test('splitBill adds the tip before splitting', () => {
   assert.deepEqual(splitBill(10000, 2, 10), { total: 11000, tip: 1000, perPerson: [5500, 5500] });
 });
 
+test('splitBill gives the remainder cents to the first people (#1)', () => {
+  assert.deepEqual(splitBill(10000, 3).perPerson, [3334, 3333, 3333]);
+  assert.deepEqual(splitBill(100, 7).perPerson, [15, 15, 14, 14, 14, 14, 14]);
+});
+
+test('splitBill shares always add up to the total (#1)', () => {
+  for (const [cents, people, percent] of [[10000, 3, 0], [100, 7, 0], [999, 4, 10], [1, 3, 0]]) {
+    const { total, perPerson } = splitBill(cents, people, percent);
+    assert.equal(perPerson.reduce((sum, share) => sum + share, 0), total);
+  }
+});
+
 test('splitBill refuses zero people', () => {
   assert.throws(() => splitBill(1000, 0), /at least 1/);
 });

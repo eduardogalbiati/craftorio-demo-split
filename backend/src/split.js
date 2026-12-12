@@ -13,12 +13,14 @@ export function tipCents(totalCents, percent) {
 /**
  * Splits a bill among people.
  * Returns { total, tip, perPerson } in cents, where perPerson is a list with one share per person.
+ * The shares add up to total: the cents left over go to the first people, one each.
  */
 export function splitBill(totalCents, people, percent = 0) {
   if (!Number.isInteger(people) || people < 1) throw new Error('people must be a whole number of at least 1');
   const tip = tipCents(totalCents, percent);
   const total = totalCents + tip;
   const share = Math.floor(total / people);
-  const perPerson = Array.from({ length: people }, () => share);
+  const remainder = total - share * people;
+  const perPerson = Array.from({ length: people }, (_, i) => share + (i < remainder ? 1 : 0));
   return { total, tip, perPerson };
 }
