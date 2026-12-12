@@ -9,7 +9,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(status, { 'content-type': 'text/html; charset=utf-8' });
     res.end(html);
   };
-  if (url.pathname === '/') return send(200, homePage());
+  if (url.pathname === '/') return send(200, homePage(Object.fromEntries(url.searchParams)));
   if (url.pathname === '/split') return send(200, resultPage(Object.fromEntries(url.searchParams)));
   return send(404, 'Not found');
 });
