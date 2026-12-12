@@ -33,6 +33,12 @@ test('@issue-3 with tip 0 the tip line shows R$ 0,00', async ({ request }) => {
   expect(html).toContain('Cada pessoa paga R$ 25,00');
 });
 
+test('@issue-3 without a tip in the link the tip line shows R$ 0,00', async ({ request }) => {
+  const html = await (await request.get('/split?total=100&people=4')).text();
+  expect(html).toContain('Gorjeta: R$ 0,00');
+  expect(html).toContain('Cada pessoa paga R$ 25,00');
+});
+
 test('an unknown page answers 404', async ({ request }) => {
   const res = await request.get('/nope');
   expect(res.status()).toBe(404);
