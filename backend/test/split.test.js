@@ -39,3 +39,7 @@ test('splitBill shares always add up to the total (#1)', () => {
 test('splitBill refuses zero people', () => {
   assert.throws(() => splitBill(1000, 0), /at least 1/);
 });
+
+test('splitBill refuses a total that is not a whole number of cents (#16)', () => {
+  assert.throws(() => splitBill(1000.5, 2), { name: 'RangeError', message: 'totalCents must be a whole number' });
+});

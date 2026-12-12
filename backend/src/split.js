@@ -17,6 +17,7 @@ export function tipCents(totalCents, percent) {
  * The shares add up to total: the cents left over go to the first people, one each.
  */
 export function splitBill(totalCents, people, percent = 0) {
+  if (!Number.isInteger(totalCents)) throw new RangeError('totalCents must be a whole number');
   if (!Number.isInteger(people) || people < 1) throw new Error('people must be a whole number of at least 1');
   const tip = tipCents(totalCents, percent);
   const total = totalCents + tip;
