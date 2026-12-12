@@ -7,6 +7,7 @@ export function toCents(value) {
 
 /** The tip in cents for a total in cents and a percentage (10 = 10%). */
 export function tipCents(totalCents, percent) {
+  if (percent < 0) throw new RangeError('percent must be 0 or more');
   return Math.round((totalCents * percent) / 100);
 }
 

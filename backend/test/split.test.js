@@ -12,6 +12,10 @@ test('tipCents is a percentage of the total', () => {
   assert.equal(tipCents(999, 10), 100);
 });
 
+test('tipCents refuses a negative percentage (#7)', () => {
+  assert.throws(() => tipCents(10000, -10), { name: 'RangeError', message: 'percent must be 0 or more' });
+});
+
 test('splitBill splits an even bill in equal shares', () => {
   assert.deepEqual(splitBill(10000, 4), { total: 10000, tip: 0, perPerson: [2500, 2500, 2500, 2500] });
 });
