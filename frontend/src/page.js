@@ -21,6 +21,11 @@ export function homePage() {
 }
 
 export function resultPage({ total, people, tip }) {
+  // Dividing by 0, empty or a fraction of a person gives Infinity or NaN: ask again instead.
+  if (!/^\d+$/.test(String(people ?? '').trim()) || Number(people) < 1) {
+    return layout(`<p data-testid="error">Informe quantas pessoas (pelo menos 1)</p>
+<p><a href="/">Voltar</a></p>`);
+  }
   const totalCents = Math.round(Number(total) * 100);
   const tipAmount = Math.round((totalCents * Number(tip || 0)) / 100);
   const withTip = totalCents + tipAmount;
