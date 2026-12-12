@@ -22,8 +22,10 @@ export function homePage() {
 
 export function resultPage({ total, people, tip }) {
   const totalCents = Math.round(Number(total) * 100);
-  const withTip = totalCents + Math.round((totalCents * Number(tip || 0)) / 100);
+  const tipAmount = Math.round((totalCents * Number(tip || 0)) / 100);
+  const withTip = totalCents + tipAmount;
   const each = Math.round(withTip / Number(people));
-  return layout(`<p data-testid="each">Cada pessoa paga ${money(each)}</p>
+  return layout(`<p data-testid="tip">Gorjeta: ${money(tipAmount)}</p>
+<p data-testid="each">Cada pessoa paga ${money(each)}</p>
 <p><a href="/">Voltar</a></p>`);
 }
