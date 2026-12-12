@@ -1,8 +1,10 @@
 // Bill splitting: the money math of the app, in cents to avoid floating point surprises.
 
-/** Converts a value in reais (e.g. 12.5) to whole cents (1250). */
+/** Converts a value in reais (e.g. 12.5) to whole cents (1250). An empty value is 0. */
 export function toCents(value) {
-  return Math.round(Number(value) * 100);
+  const reais = Number(value);
+  if (Number.isNaN(reais)) throw new TypeError(`not a number: ${value}`);
+  return Math.round(reais * 100);
 }
 
 /** The tip in cents for a total in cents and a percentage (10 = 10%). */
