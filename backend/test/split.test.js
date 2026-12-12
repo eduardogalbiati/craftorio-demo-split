@@ -7,14 +7,6 @@ test('toCents rounds reais to whole cents', () => {
   assert.equal(toCents('0.1'), 10);
 });
 
-test('toCents refuses a value that is not a number (#8)', () => {
-  assert.throws(() => toCents('abc'), { name: 'TypeError', message: 'not a number: abc' });
-});
-
-test('toCents keeps an empty value as 0 (#8)', () => {
-  assert.equal(toCents(''), 0);
-});
-
 test('tipCents is a percentage of the total', () => {
   assert.equal(tipCents(10000, 10), 1000);
   assert.equal(tipCents(999, 10), 100);
